@@ -1,0 +1,11 @@
+---
+layout: opinion-section
+title: Opinion Pieces
+---
+{% assign pieces = site.pages | where: "layout", "opinion-piece" | sort: "title" %}
+{% for piece in pieces %}
+  <p><strong><a href="{{ piece.url | relative_url | escape }}">{{ piece.title | escape }}</a></strong><br>
+    {{ piece.authors | escape }}</p>
+{% else %}
+  <p>No opinion pieces have been posted yet.</p>
+{% endfor %}
